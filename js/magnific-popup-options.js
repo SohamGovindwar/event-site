@@ -1,4 +1,7 @@
 $(document).ready(function () {
+  var $videoFrame = $('#wedding-video-modal iframe');
+  var videoUrl = $videoFrame.attr('data-src');
+
   $('.popup-vimeo').magnificPopup({
     type: 'inline',
     mainClass: 'mfp-fade',
@@ -7,15 +10,11 @@ $(document).ready(function () {
     fixedContentPos: true,
     callbacks: {
       open: function () {
-        var video = $('#wedding-video-modal video')[0];
-        if (video) {
-          video.currentTime = 0;
-          video.play().catch(function () {});
-        }
+        var separator = videoUrl.indexOf('?') === -1 ? '?' : '&';
+        $videoFrame.attr('src', videoUrl + separator + 'autoplay=1');
       },
       close: function () {
-        var video = $('#wedding-video-modal video')[0];
-        if (video) video.pause();
+        $videoFrame.attr('src', 'about:blank');
       }
     }
   });
